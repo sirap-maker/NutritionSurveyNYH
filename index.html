@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมินความพึงพอใจ กลุ่มงานโภชนศาสตร์ โรงพยาบาลนครนายก</title>
+    
+    <!-- Google Fonts: Prompt & Sarabun for clean, modern, highly readable Thai typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js for Staff Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f4f8f6;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        /* Custom Radio Card Styling */
+        .radio-card input:checked + div {
+            border-color: #059669;
+            background-color: #ecfdf5;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.12);
+        }
+        .radio-card input:checked + div .radio-dot {
+            border-color: #059669;
+            background-color: #059669;
+        }
+        .radio-card input:checked + div .radio-dot::after {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        /* Emoji Rating Button Styling */
+        .emoji-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .emoji-btn:hover {
+            transform: translateY(-3px);
+        }
+        .emoji-radio:checked + .emoji-btn {
+            transform: scale(1.06);
+            border-width: 2px;
+        }
+        .emoji-radio[value="5"]:checked + .emoji-btn {
+            background-color: #ecfdf5;
+            border-color: #059669;
+            color: #065f46;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.2);
+        }
+        .emoji-radio[value="4"]:checked + .emoji-btn {
+            background-color: #f0fdfa;
+            border-color: #0d9488;
+            color: #115e59;
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.18);
+        }
+        .emoji-radio[value="3"]:checked + .emoji-btn {
+            background-color: #fffbeb;
+            border-color: #d97706;
+            color: #92400e;
+            box-shadow: 0 6px 16px rgba(217, 119, 6, 0.18);
+        }
+        .emoji-radio[value="2"]:checked + .emoji-btn {
+            background-color: #fff7ed;
+            border-color: #ea580c;
+            color: #9a3412;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.18);
+        }
+        .emoji-radio[value="1"]:checked + .emoji-btn {
+            background-color: #fef2f2;
+            border-color: #dc2626;
+            color: #991b1b;
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.18);
+        }
+
+        /* Smooth Fade In */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* Print styles for Staff Report */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white !important; }
+            .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- Top Vision Banner -->
+    <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-emerald-800 text-white py-2.5 px-4 text-center shadow-sm no-print">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-heading tracking-wide">
+            <span class="inline-flex items-center gap-1.5 bg-white/15 px-2.5 py-0.5 rounded-full text-gold-400 font-medium">
+                <i class="fa-solid fa-award"></i> วิสัยทัศน์หน่วยงาน
+            </span>
+            <p class="font-medium text-emerald-50">“มุ่งสู่ความเป็นเลิศด้านอาหารและโภชนบำบัด ด้วยคุณภาพและมาตรฐานวิชาชีพ”</p>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 1: PUBLIC SURVEY FORM ==================== -->
+    <main id="surveyView" class="flex-grow pb-12">
+        
+        <!-- Hero Header with Hospital Food Tray Visual -->
+        <header class="relative bg-white border-b border-emerald-100 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-50/90 via-white to-emerald-50/70 pointer-events-none"></div>
+            
+            <div class="relative max-w-4xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
+                <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+                    
+                    <!-- Left Hospital Branding & Title -->
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="inline-flex items-center gap-2.5 bg-brand-100/80 border border-brand-200 text-brand-800 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-heading font-semibold mb-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-hospital"></i>
+                            </span>
+                            <span>กลุ่มงานโภชนศาสตร์ โรงพยาบาลนครนายก</span>
+                        </div>
+                        
+                        <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 leading-snug mb-3">
+                            แบบประเมินความพึงพอใจของผู้รับบริการด้านคุณภาพและบริการอาหาร
+                        </h1>
+                        
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed bg-white/80 backdrop-blur-sm p-3.5 rounded-xl border border-emerald-100/80 shadow-xs">
+                            แบบสอบถามนี้จัดทำขึ้นเพื่อประเมินความพึงพอใจของผู้รับบริการ เกี่ยวกับคุณภาพและการบริการด้านอาหาร ของกลุ่มงานโภชนศาสตร์ โรงพยาบาลนครนายก ข้อมูลของท่านเราจะนำไปใช้เพื่อการพัฒนาคุณภาพ และการบริการให้มีมาตรฐานที่ดียิ่งขึ้น ขอขอบพระคุณทุกท่านมา ณ โอกาสนี้ค่ะ
+                        </p>
+                    </div>
+
+                    <!-- Right Illustrative Hospital Meal Tray Card -->
+                    <div class="w-full max-w-[290px] sm:max-w-[320px] shrink-0">
+                        <div class="relative rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-emerald-50 group">
+                            <img 
+                                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" 
+                                alt="ชุดอาหารโภชนาการสะอาด สดใหม่ กลุ่มงานโภชนศาสตร์ โรงพยาบาลนครนายก" 
+                                class="w-full h-48 sm:h-52 object-cover transition-transform duration-500 group-hover:scale-105"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/059669/ffffff?text=%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%82%E0%B8%A0%E0%B8%8A%E0%B8%99%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3+%E0%B8%A3%E0%B8%9E.%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81';"
+                            >
+                            <!-- Decorative Medical Nutrition Tray Overlay Badge -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent flex flex-col justify-end p-3.5 text-white">
+                                <div class="flex items-center gap-2 text-xs font-heading text-emerald-300 font-medium">
+                                    <i class="fa-solid fa-utensils"></i>
+                                    <span>สะอาด ปลอดภัย ถูกหลักโภชนาการ</span>
+                                </div>
+                                <p class="text-xs text-white/90 mt-0.5">ใส่ใจทุกมื้ออาหาร เพื่อการฟื้นฟูสุขภาพที่ดี</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- Survey Form Container -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
+            
+            <!-- Motivational Callout Banner inside Evaluation Section -->
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-4 sm:p-5 text-white shadow-md mb-6 flex items-center gap-3.5 sm:gap-4">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0 text-xl sm:text-2xl text-gold-400">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>
+                    <p class="font-heading font-semibold text-base sm:text-lg leading-snug">
+                        “เสียงของท่านมีความหมาย ร่วมประเมินความพึงพอใจ กลุ่มงานโภชนศาสตร์ โรงพยาบาลนครนายก”
+                    </p>
+                    <p class="text-xs sm:text-sm text-emerald-100 mt-0.5">กรุณาเลือกคำตอบที่ตรงกับความพึงพอใจของท่านมากที่สุด (ใช้เวลาประมาณ 1-2 นาที)</p>
+                </div>
+            </div>
+
+            <form id="satisfactionForm" class="space-y-6" novalidate>
+                
+                <!-- ==================== PART 1: GENERAL INFORMATION ==================== -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-brand-700 px-5 sm:px-7 py-3.5 flex items-center justify-between">
+                        <h2 class="text-white font-heading font-semibold text-lg flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-white/20 text-sm flex items-center justify-center font-bold">1</span>
+                            ส่วนที่ 1 : ข้อมูลทั่วไป
+                        </h2>
+                        <span class="text-xs text-emerald-100 bg-brand-800/60 px-2.5 py-1 rounded-full">ข้อมูลผู้รับบริการ</span>
+                    </div>
+
+                    <div class="p-5 sm:p-7 space-y-6">
+                        
+                        <!-- Q1: Gender -->
+                        <div>
+                            <label class="block font-heading font-semibold text-slate-800 text-base mb-3">
+                                1. เพศ <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-md">
+                                <label class="radio-card cursor-pointer">
+                                    <input type="radio" name="gender" value="เพศชาย" class="sr-only" required>
+                                    <div class="border-2 border-slate-200 rounded-xl p-3.5 sm:p-4 flex items-center gap-3 hover:border-brand-400 transition-all bg-white">
+                                        <span class="radio-dot w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                                        <i class="fa-solid fa-mars text-sky-600 text-lg"></i>
+                                        <span class="font-medium text-slate-700 text-base">เพศชาย</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card cursor-pointer">
+                                    <input type="radio" name="gender" value="เพศหญิง" class="sr-only" required>
+                                    <div class="border-2 border-slate-200 rounded-xl p-3.5 sm:p-4 flex items-center gap-3 hover:border-brand-400 transition-all bg-white">
+                                        <span class="radio-dot w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                                        <i class="fa-solid fa-venus text-pink-500 text-lg"></i>
+                                        <span class="font-medium text-slate-700 text-base">เพศหญิง</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr class="border-slate-100">
+
+                        <!-- Q2: Ward (Dropdown - Optional) -->
+                        <div>
+                            <label for="wardSelect" class="block font-heading font-semibold text-slate-800 text-base mb-1.5">
+                                2. หอผู้ป่วย <span class="text-slate-400 font-normal text-sm">(ไม่บังคับคำตอบ)</span>
+                            </label>
+                            <div class="relative max-w-xl">
+                                <select id="wardSelect" name="ward" class="w-full appearance-none bg-slate-50 border-2 border-slate-200 text-slate-700 text-base rounded-xl px-4 py-3 pr-10 focus:outline-none focus:border-brand-500 focus:bg-white transition-colors cursor-pointer">
+                                    <option value="">-- เลือกหอผู้ป่วย --</option>
+                                    <option value="1 ตึกอายุรกรรมชาย">1 ตึกอายุรกรรมชาย</option>
+                                    <option value="2 ตึกอายุรกรรมหญิง">2 ตึกอายุรกรรมหญิง</option>
+                                    <option value="3 ตึกศัลยกรรมชาย">3 ตึกศัลยกรรมชาย</option>
+                                    <option value="4 ตึกศัลยกรรมหญิง">4 ตึกศัลยกรรมหญิง</option>
+                                    <option value="5 ตึกศัลยกรรมกระดูก">5 ตึกศัลยกรรมกระดูก</option>
+                                    <option value="6 ตึกกุมารเวชกรรม">6 ตึกกุมารเวชกรรม</option>
+                                    <option value="7 ตึกสูตินรีเวช">7 ตึกสูตินรีเวช</option>
+                                    <option value="8 ห้องคลอด(LR)">8 ห้องคลอด(LR)</option>
+                                    <option value="9 ตึกจักษุ">9 ตึกจักษุ</option>
+                                    <option value="10 ตึกพิเศษสงฆ์">10 ตึกพิเศษสงฆ์</option>
+                                    <option value="11 ตึกพิเศษน้ำใจ 4">11 ตึกพิเศษน้ำใจ 4</option>
+                                    <option value="12 ตึกพิเศษน้ำใจ 5">12 ตึกพิเศษน้ำใจ 5</option>
+                                    <option value="13 ตึกพิเศษไมตรี 4">13 ตึกพิเศษไมตรี 4</option>
+                                    <option value="14 ตึกพิเศษไมตรี 5">14 ตึกพิเศษไมตรี 5</option>
+                                    <option value="15 ตึกพิเศษบริพัตร">15 ตึกพิเศษบริพัตร</option>
+                                    <option value="16 หออภิบาลผู้ป่วยโรคหลอดเลือดสมอง">16 หออภิบาลผู้ป่วยโรคหลอดเลือดสมอง</option>
+                                    <option value="17 ศูนย์ชีวรักษ์">17 ศูนย์ชีวรักษ์</option>
+                                    <option value="18 ตึก ICU">18 ตึก ICU</option>
+                                    <option value="19 หออภิบาลทารกแรกเกิดวิกฤติ (NICU)">19 หออภิบาลทารกแรกเกิดวิกฤติ (NICU)</option>
+                                    <option value="20 ตึก SEMI-ICU ศัลยกรรม">20 ตึก SEMI-ICU ศัลยกรรม</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500">
+                                    <i class="fa-solid fa-chevron-down text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="border-slate-100">
+
+                        <!-- Q3: Meal Category -->
+                        <div>
+                            <label class="block font-heading font-semibold text-slate-800 text-base mb-3">
+                                3. ประเภทอาหาร <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-xl">
+                                <label class="radio-card cursor-pointer">
+                                    <input type="radio" name="mealCategory" value="อาหารสามัญ" class="sr-only" required>
+                                    <div class="border-2 border-slate-200 rounded-xl p-3.5 sm:p-4 flex items-center gap-3 hover:border-brand-400 transition-all bg-white">
+                                        <span class="radio-dot w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                                        <div>
+                                            <span class="font-semibold text-slate-800 block">1. อาหารสามัญ</span>
+                                            <span class="text-xs text-slate-500">ชุดอาหารมาตรฐานผู้ป่วยใน</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="radio-card cursor-pointer">
+                                    <input type="radio" name="mealCategory" value="อาหารพิเศษ" class="sr-only" required>
+                                    <div class="border-2 border-slate-200 rounded-xl p-3.5 sm:p-4 flex items-center gap-3 hover:border-brand-400 transition-all bg-white">
+                                        <span class="radio-dot w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                                        <div>
+                                            <span class="font-semibold text-slate-800 block">2. อาหารพิเศษ</span>
+                                            <span class="text-xs text-slate-500">ชุดอาหารห้องพิเศษ / สั่งพิเศษ</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr class="border-slate-100">
+
+                        <!-- Q4: Meal Type Received -->
+                        <div>
+                            <label class="block font-heading font-semibold text-slate-800 text-base mb-3">
+                                4. อาหารที่ได้รับ <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                <label class="radio-card cursor-pointer">
+                                    <input type="radio" name="mealType" value="อาหารธรรมดา" class="sr-only" required>
+                                    <div class="border-2 border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-brand-400 transition-all bg-white h-full">
+                                        <span class="radio-dot w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                                        <span class="font-medium text-slate-800">1. อาหารธรรมดา</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card cursor-pointer">
+                                    <input type="radio" name="mealType" value="อาหารอ่อน" class="sr-only" required>
+                                    <div class="border-2 border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-brand-400 transition-all bg-white h-full">
+                                        <span class="radio-dot w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                                        <span class="font-medium text-slate-800">2. อาหารอ่อน</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card cursor-pointer">
+                                    <input type="radio" name="mealType" value="อาหารเฉพาะโรค โรคเบาหวาน" class="sr-only" required>
+                                    <div class="border-2 border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-brand-400 transition-all bg-white h-full">
+                                        <span class="radio-dot w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                                        <span class="font-medium text-slate-800">3. อาหารเฉพาะโรค โรคเบาหวาน</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card cursor-pointer">
+                                    <input type="radio" name="mealType" value="อาหารเฉพาะโรค โรคไต" class="sr-only" required>
+                                    <div class="border-2 border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-brand-400 transition-all bg-white h-full">
+                                        <span class="radio-dot w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                                        <span class="font-medium text-slate-800">4. อาหารเฉพาะโรค โรคไต</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card cursor-pointer">
+                                    <input type="radio" name="mealType" value="อาหารเฉพาะโรค ลดเค็ม" class="sr-only" required>
+                                    <div class="border-2 border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-brand-400 transition-all bg-white h-full">
+                                        <span class="radio-dot w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0"></span>
+                                        <span class="font-medium text-slate-800">5. อาหารเฉพาะโรค ลดเค็ม</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==================== PART 2: SATISFACTION EVALUATION ==================== -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-brand-700 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-white font-heading font-semibold text-lg flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-white/20 text-sm flex items-center justify-center font-bold">2</span>
+                            ส่วนที่ 2 : ประเมินความพึงพอใจ
+                        </h2>
+                        <span class="text-xs text-emerald-100 bg-brand-800/60 px-2.5 py-1 rounded-full">เกณฑ์ประเมิน 5 ระดับ</span>
+                    </div>
+
+                    <!-- Rating Scale Legend Bar -->
+                    <div class="bg-emerald-50/70 border-b border-emerald-100 px-5 sm:px-7 py-3">
+                        <p class="text-xs sm:text-sm text-brand-900 font-medium flex flex-wrap items-center gap-x-4 gap-y-1">
+                            <span class="font-heading font-semibold text-brand-800">เกณฑ์คะแนน:</span>
+                            <span>😍 5 = มากที่สุด</span>
+                            <span>🙂 4 = มาก</span>
+                            <span>😐 3 = ปานกลาง</span>
+                            <span>🙁 2 = น้อย</span>
+                            <span>😞 1 = น้อยที่สุด</span>
+                        </p>
+                    </div>
+
+                    <div id="ratingQuestionsContainer" class="p-5 sm:p-7 divide-y divide-slate-100 space-y-6">
+                        <!-- Questions will be dynamically rendered here for clean, consistent structure -->
+                    </div>
+                </section>
+
+                <!-- ==================== PART 3: SUGGESTIONS FOR IMPROVEMENT ==================== -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-brand-700 px-5 sm:px-7 py-3.5 flex items-center justify-between">
+                        <h2 class="text-white font-heading font-semibold text-lg flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-white/20 text-sm flex items-center justify-center font-bold">3</span>
+                            ส่วนที่ 3 : ข้อเสนอแนะ การปรับปรุงด้านใด
+                        </h2>
+                        <span class="text-xs text-emerald-100 bg-brand-800/60 px-2.5 py-1 rounded-full">ไม่บังคับคำตอบ</span>
+                    </div>
+                    <div class="p-5 sm:p-7">
+                        <label for="suggestionInput" class="block font-heading font-medium text-slate-700 text-base mb-2">
+                            ข้อเสนอแนะเพิ่มเติม เพื่อนำไปปรับปรุงคุณภาพอาหารและการให้บริการ
+                        </label>
+                        <textarea 
+                            id="suggestionInput" 
+                            name="suggestion" 
+                            rows="3" 
+                            placeholder="พิมพ์ข้อเสนอแนะของท่านที่นี่ เช่น รสชาติอาหาร ปริมาณอาหาร เวลาส่งอาหาร..."
+                            class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 p-3.5 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:bg-white transition-colors"
+                        ></textarea>
+                    </div>
+                </section>
+
+                <!-- ==================== PART 4: STAFF APPRECIATION ==================== -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-gradient-to-r from-amber-600 to-gold-600 px-5 sm:px-7 py-3.5 flex items-center justify-between">
+                        <h2 class="text-white font-heading font-semibold text-lg flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-white/20 text-sm flex items-center justify-center font-bold">4</span>
+                            ส่วนที่ 4 : ข้อเสนอแนะชื่นชมเจ้าหน้าที่
+                        </h2>
+                        <span class="text-xs text-amber-50 bg-black/15 px-2.5 py-1 rounded-full">ไม่บังคับคำตอบ</span>
+                    </div>
+                    <div class="p-5 sm:p-7">
+                        <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 mb-3 flex items-start gap-3">
+                            <i class="fa-solid fa-hands-clapping text-amber-500 text-xl mt-0.5"></i>
+                            <p class="text-sm sm:text-base text-amber-950 font-medium leading-relaxed">
+                                สามารถชื่นชมเจ้าหน้าที่ผู้ให้บริการได้ หากท่านพึงพอใจ เพื่อเป็นการสร้างกำลังใจให้เจ้าหน้าที่พัฒนาคุณภาพงานต่อไป ขอบคุณค่ะ
+                            </p>
+                        </div>
+                        <textarea 
+                            id="complimentInput" 
+                            name="compliment" 
+                            rows="3" 
+                            placeholder="ระบุชื่อเจ้าหน้าที่ หรือข้อความชื่นชมให้กำลังใจเจ้าหน้าที่ผู้ให้บริการ..."
+                            class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 p-3.5 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                        ></textarea>
+                    </div>
+                </section>
+
+                <!-- Validation Alert Box (Hidden by default) -->
+                <div id="formErrorAlert" class="hidden bg-rose-50 border-2 border-rose-200 text-rose-800 px-4 py-3.5 rounded-xl flex items-center gap-3 animate-fade-in">
+                    <i class="fa-solid fa-circle-exclamation text-rose-600 text-xl shrink-0"></i>
+                    <p id="formErrorText" class="text-sm sm:text-base font-medium"></p>
+                </div>
+
+                <!-- Submit Button Area -->
+                <div class="pt-2 pb-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button 
+                        type="submit" 
+                        id="submitSurveyBtn"
+                        class="w-full sm:w-auto min-w-[260px] bg-gradient-to-r from-brand-600 to-emerald-600 hover:from-brand-700 hover:to-emerald-700 text-white font-heading font-semibold text-lg px-8 py-4 rounded-2xl shadow-lg shadow-brand-600/25 hover:shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99]"
+                    >
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>ส่งแบบประเมินความพึงพอใจ</span>
+                    </button>
+                    <button 
+                        type="button" 
+                        id="resetFormBtn"
+                        class="w-full sm:w-auto text-slate-500 hover:text-slate-700 hover:bg-slate-200/70 font-heading text-sm px-5 py-3 rounded-xl transition-colors cursor-pointer"
+                    >
+                        <i class="fa-solid fa-rotate-left mr-1"></i> ล้างข้อมูลที่กรอก
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- ==================== VIEW 2: STAFF DASHBOARD (PROTECTED) ==================== -->
+    <section id="staffDashboardView" class="hidden flex-grow pb-16 animate-fade-in">
+        
+        <!-- Staff Top Header -->
+        <div class="bg-slate-900 text-white border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-emerald-400 text-xs font-heading font-semibold uppercase tracking-wider mb-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>ระบบรายงานผลและวิเคราะห์ข้อมูลแบบเรียลไทม์ (Staff Portal)</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-white">
+                        สรุปผลการประเมินความพึงพอใจด้านคุณภาพและบริการอาหาร
+                    </h1>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-0.5">กลุ่มงานโภชนศาสตร์ โรงพยาบาลนครนายก</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 no-print">
+                    <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-xl text-sm font-heading flex items-center gap-2 transition-colors cursor-pointer">
+                        <i class="fa-solid fa-print text-emerald-400"></i> พิมพ์รายงาน
+                    </button>
+                    <button id="exportCsvBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl text-sm font-heading font-medium flex items-center gap-2 transition-colors shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-file-excel"></i> ส่งออก Excel (CSV)
+                    </button>
+                    <button id="exitStaffBtn" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 px-3.5 py-2 rounded-xl text-sm font-heading flex items-center gap-2 transition-colors cursor-pointer">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> ออกจากระบบเจ้าหน้าที่
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
+
+            <!-- 1. Filter Bar -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 no-print">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center gap-2.5 text-slate-800 font-heading font-semibold">
+                        <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+                            <i class="fa-solid fa-filter"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base">ตัวกรองข้อมูลการประเมิน</h2>
+                            <p class="text-xs text-slate-500 font-normal">เลือกกรองเพื่อวิเคราะห์ผลตามประเภทและชนิดอาหาร</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1 max-w-3xl">
+                        <div>
+                            <label class="block text-xs font-heading font-medium text-slate-500 mb-1">ประเภทอาหาร</label>
+                            <select id="filterMealCategory" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-500">
+                                <option value="ALL">ทั้งหมด (ทุกประเภท)</option>
+                                <option value="อาหารสามัญ">อาหารสามัญ</option>
+                                <option value="อาหารพิเศษ">อาหารพิเศษ</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-heading font-medium text-slate-500 mb-1">อาหารที่ได้รับ</label>
+                            <select id="filterMealType" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-500">
+                                <option value="ALL">ทั้งหมด (ทุกชนิดอาหาร)</option>
+                                <option value="อาหารธรรมดา">อาหารธรรมดา</option>
+                                <option value="อาหารอ่อน">อาหารอ่อน</option>
+                                <option value="อาหารเฉพาะโรค โรคเบาหวาน">อาหารเฉพาะโรค โรคเบาหวาน</option>
+                                <option value="อาหารเฉพาะโรค โรคไต">อาหารเฉพาะโรค โรคไต</option>
+                                <option value="อาหารเฉพาะโรค ลดเค็ม">อาหารเฉพาะโรค ลดเค็ม</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button id="resetFiltersBtn" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading text-sm py-2 px-4 rounded-xl transition-colors cursor-pointer">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> ล้างตัวกรอง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. KPI Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                
+                <!-- Card 1: Total Respondents & Gender -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-heading font-semibold text-slate-500 uppercase">ผู้ประเมินทั้งหมด</p>
+                            <h3 class="text-3xl font-heading font-bold text-slate-800 mt-1">
+                                <span id="kpiTotalCount">0</span> <span class="text-base font-normal text-slate-500">ราย</span>
+                            </h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
+                        <span class="text-sky-700 font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-mars"></i> ชาย: <strong id="kpiMaleStats">0 (0%)</strong>
+                        </span>
+                        <span class="text-pink-600 font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-venus"></i> หญิง: <strong id="kpiFemaleStats">0 (0%)</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Overall Average Score -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-heading font-semibold text-slate-500 uppercase">คะแนนความพึงพอใจรวม</p>
+                            <h3 class="text-3xl font-heading font-bold text-brand-700 mt-1">
+                                <span id="kpiAvgScore">0.00</span> <span class="text-base font-normal text-slate-400">/ 5.00</span>
+                            </h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500">ระดับความพึงพอใจ:</span>
+                        <span id="kpiScoreLevelBadge" class="font-heading font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">-</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Satisfaction Percentage vs 80% Target -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-heading font-semibold text-slate-500 uppercase">ร้อยละความพึงพอใจ</p>
+                            <div class="flex items-baseline gap-2 mt-1">
+                                <h3 id="kpiPercentage" class="text-3xl font-heading font-bold text-slate-800">0.0%</h3>
+                                <span class="text-xs text-slate-500">(เกณฑ์ ≥ 80%)</span>
+                            </div>
+                        </div>
+                        <div id="kpiTargetIconBox" class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div id="kpiProgressBar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-1.5 text-xs">
+                            <span id="kpiTargetStatus" class="font-heading font-semibold text-emerald-700">กำลังประมวลผล...</span>
+                            <span class="text-slate-400">เป้าหมาย 80%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Qualitative Feedback Count -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-heading font-semibold text-slate-500 uppercase">ข้อเสนอแนะ & คำชื่นชม</p>
+                            <h3 class="text-3xl font-heading font-bold text-amber-600 mt-1">
+                                <span id="kpiFeedbackTotal">0</span> <span class="text-base font-normal text-slate-500">รายการ</span>
+                            </h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
+                        <span class="text-slate-600">ปรับปรุง: <strong id="kpiSuggestionCount" class="text-slate-800">0</strong></span>
+                        <span class="text-amber-700">ชื่นชม: <strong id="kpiComplimentCount">0</strong></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3. Systematic Analytical Summary (บทสรุปวิเคราะห์เชิงระบบ) -->
+            <div class="bg-gradient-to-br from-white via-emerald-50/30 to-teal-50/40 rounded-2xl p-5 sm:p-6 shadow-sm border border-emerald-200/80">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center text-lg shadow-xs">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-bold text-lg text-slate-800">สรุปผลและบทวิเคราะห์เชิงระบบ (System Analytical Summary)</h2>
+                        <p class="text-xs text-slate-500">ประมวลผลอัตโนมัติตามเกณฑ์มาตรฐานคุณภาพบริการอาหาร โรงพยาบาลนครนายก</p>
+                    </div>
+                </div>
+                <div id="analyticalSummaryBox" class="bg-white/90 rounded-xl p-4 sm:p-5 border border-emerald-100 text-sm sm:text-base text-slate-700 leading-relaxed space-y-2">
+                    <!-- Dynamic analytical text populated by JS -->
+                </div>
+            </div>
+
+            <!-- 4. Charts & Breakdowns: 5 Dimensions + Food Distribution -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left (7 cols): 5 Dimensions Comparison -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-heading font-bold text-lg text-slate-800">เปรียบเทียบคะแนนความพึงพอใจทั้ง 5 ด้าน</h3>
+                                <p class="text-xs text-slate-500">คะแนนเฉลี่ย (เต็ม 5.00) และค่าร้อยละรายด้านเทียบเกณฑ์ 80%</p>
+                            </div>
+                        </div>
+                        <div class="h-64 sm:h-72 w-full">
+                            <canvas id="dimensionsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Table of 5 Dimensions -->
+                    <div id="dimensionsScoreList" class="mt-5 pt-4 border-t border-slate-100 space-y-2.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Right (5 cols): Meal Category & Meal Type Summary -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-1">สัดส่วนประเภทอาหารและอาหารที่ได้รับ</h3>
+                        <p class="text-xs text-slate-500 mb-4">จำแนกตามกลุ่มผู้รับบริการที่ตอบแบบประเมิน</p>
+                        
+                        <!-- Meal Category Breakdown -->
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-5">
+                            <h4 class="font-heading font-semibold text-sm text-slate-700 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-brand-600"></i> สรุปประเภทอาหาร
+                            </h4>
+                            <div id="mealCategoryBreakdown" class="space-y-2.5 text-sm">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Meal Type Breakdown -->
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                            <h4 class="font-heading font-semibold text-sm text-slate-700 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-bowl-food text-emerald-600"></i> สรุปชนิดอาหารที่ได้รับ
+                            </h4>
+                            <div id="mealTypeBreakdown" class="space-y-2.5 text-sm">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 5. Qualitative Feedback: Suggestions & Staff Compliments -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Suggestions for Improvement -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-base sm:text-lg text-slate-800">ข้อเสนอแนะเพื่อการปรับปรุง</h3>
+                                <p class="text-xs text-slate-500">ความคิดเห็นเชิงคุณค่าจากผู้รับบริการ</p>
+                            </div>
+                        </div>
+                        <span id="badgeSuggestionCount" class="bg-rose-100 text-rose-800 text-xs font-heading font-semibold px-2.5 py-1 rounded-full">0 รายการ</span>
+                    </div>
+                    <div id="suggestionsList" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Staff Compliments -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-base sm:text-lg text-slate-800">คำชื่นชมเจ้าหน้าที่ผู้ให้บริการ</h3>
+                                <p class="text-xs text-slate-500">กำลังใจในการพัฒนาคุณภาพงานโภชนศาสตร์</p>
+                            </div>
+                        </div>
+                        <span id="badgeComplimentCount" class="bg-amber-100 text-amber-800 text-xs font-heading font-semibold px-2.5 py-1 rounded-full">0 รายการ</span>
+                    </div>
+                    <div id="complimentsList" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 6. Chronological Individual Records Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800">ตารางสรุปข้อมูลการประเมินรายบุคคลทั้งหมด</h3>
+                        <p class="text-xs text-slate-500">บันทึกข้อมูลเรียงตามลำดับเวลาล่าสุด (Chronological Order)</p>
+                    </div>
+                    <span id="tableRecordCounter" class="text-xs font-heading font-medium text-brand-700 bg-brand-50 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+                        แสดงทั้งหมด 0 รายการ
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-heading font-semibold text-slate-600 uppercase">
+                                <th class="py-3.5 px-4 whitespace-nowrap">วัน-เวลาที่ประเมิน</th>
+                                <th class="py-3.5 px-3 whitespace-nowrap">เพศ</th>
+                                <th class="py-3.5 px-3 whitespace-nowrap">หอผู้ป่วย</th>
+                                <th class="py-3.5 px-3 whitespace-nowrap">ประเภท / ชนิดอาหาร</th>
+                                <th class="py-3.5 px-2 text-center" title="ด้านคุณภาพ">คุณภาพ</th>
+                                <th class="py-3.5 px-2 text-center" title="ด้านคุณค่าทางโภชนาการ">โภชนาการ</th>
+                                <th class="py-3.5 px-2 text-center" title="ด้านความถูกต้อง">ความถูกต้อง</th>
+                                <th class="py-3.5 px-2 text-center" title="ด้านการให้บริการ">บริการ</th>
+                                <th class="py-3.5 px-2 text-center" title="ความพึงพอใจโดยรวม">โดยรวม</th>
+                                <th class="py-3.5 px-3 text-center whitespace-nowrap">เฉลี่ย (%)</th>
+                                <th class="py-3.5 px-4 min-w-[200px]">ข้อเสนอแนะ / คำชื่นชม</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsTableBody" class="divide-y divide-slate-100 text-sm text-slate-700">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER WITH SUBTLE STAFF LOGIN LINK ==================== -->
+    <footer class="bg-white border-t border-slate-200/80 py-6 px-4 text-center text-slate-500 text-xs sm:text-sm no-print">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <p class="font-heading font-medium text-slate-700">
+                กลุ่มงานโภชนศาสตร์ โรงพยาบาลนครนายก (Nutrition Department, Nakhon Nayok Hospital)
+            </p>
+            <p class="text-xs text-slate-400">
+                “มุ่งสู่ความเป็นเลิศด้านอาหารและโภชนบำบัด ด้วยคุณภาพและมาตรฐานวิชาชีพ”
+            </p>
+            <div class="pt-3 flex items-center justify-center">
+                <!-- Subtle, non-intrusive link for staff at the very bottom -->
+                <button 
+                    id="openStaffLoginBtn" 
+                    type="button"
+                    class="text-[11px] text-slate-400 hover:text-slate-600 transition-colors inline-flex items-center gap-1 py-1 px-2 rounded cursor-pointer"
+                >
+                    <i class="fa-solid fa-lock text-[10px]"></i>
+                    <span>สำหรับเจ้าหน้าที่</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: THANK YOU SCREEN AFTER SUBMISSION ==================== -->
+    <div id="thankYouModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-emerald-100 animate-fade-in">
+            <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto mb-5 shadow-inner">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2 class="font-heading font-bold text-2xl text-slate-800 mb-2">
+                บันทึกการประเมินเรียบร้อยแล้ว
+            </h2>
+            <p class="text-slate-600 text-sm mb-4">
+                กลุ่มงานโภชนศาสตร์ โรงพยาบาลนครนายก ขอขอบพระคุณที่สละเวลาให้ข้อมูลอันเป็นประโยชน์
+            </p>
+            <div class="bg-gradient-to-r from-brand-50 to-emerald-50 border border-emerald-200 rounded-2xl p-4 mb-6">
+                <p class="font-heading font-semibold text-brand-800 text-base sm:text-lg leading-snug">
+                    “ทุกความคิดเห็นของท่าน คือพลังสำคัญในการพัฒนาคุณภาพบริการอาหาร”
+                </p>
+            </div>
+            <button 
+                id="closeThankYouBtn" 
+                type="button"
+                class="w-full bg-brand-600 hover:bg-brand-700 text-white font-heading font-semibold py-3.5 px-6 rounded-xl shadow-md transition-colors cursor-pointer"
+            >
+                เสร็จสิ้น / กลับสู่หน้าหลัก
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: STAFF PASSWORD AUTHENTICATION ==================== -->
+    <div id="staffLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800">เข้าสู่ระบบเจ้าหน้าที่</h3>
+                        <p class="text-xs text-slate-500">กลุ่มงานโภชนศาสตร์ รพ.นครนายก</p>
+                    </div>
+                </div>
+                <button id="closeStaffLoginBtn" type="button" class="text-slate-400 hover:text-slate-600 p-1.5 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="staffLoginForm" class="space-y-4">
+                <div>
+                    <label for="staffPasswordInput" class="block text-sm font-heading font-medium text-slate-700 mb-1.5">
+                        กรุณากรอกรหัสผ่านสำหรับเจ้าหน้าที่
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="staffPasswordInput" 
+                            placeholder="รหัสผ่านเจ้าหน้าที่" 
+                            autocomplete="off"
+                            class="w-full rounded-xl border-2 border-slate-200 px-4 py-3 pr-10 text-base focus:outline-none focus:border-brand-600 transition-colors"
+                            required
+                        >
+                        <button type="button" id="togglePwdVisibility" class="absolute inset-y-0 right-0 px-3.5 text-slate-400 hover:text-slate-600 cursor-pointer">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="loginErrorMsg" class="hidden text-xs text-rose-600 font-medium mt-2 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-xmark"></i> รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+                    </p>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full bg-slate-900 hover:bg-slate-800 text-white font-heading font-semibold py-3 rounded-xl shadow-md transition-colors cursor-pointer"
+                >
+                    เข้าสู่ระบบสรุปข้อมูล
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT & FIREBASE REALTIME INTEGRATION ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // -------------------- 1. CONFIGURATION & STATE --------------------
+        const STAFF_PASSCODE = "RDnayok";
+        
+        const RATING_QUESTIONS = [
+            {
+                id: "q1_quality",
+                number: "1",
+                aspect: "ด้านคุณภาพ",
+                question: "อาหารสะอาด สดใหม่ น่ารับประทาน"
+            },
+            {
+                id: "q2_nutrition",
+                number: "2",
+                aspect: "ด้านคุณค่าทางโภชนาการ",
+                question: "อาหารรสชาติอร่อย เมนูหลากหลาย"
+            },
+            {
+                id: "q3_accuracy",
+                number: "3",
+                aspect: "ด้านความถูกต้อง",
+                question: "ได้รับอาหารถูกต้องตามป้ายกำกับอาหาร"
+            },
+            {
+                id: "q4_service",
+                number: "4",
+                aspect: "ด้านการให้บริการ",
+                question: "เจ้าหน้าที่ให้บริการดี สุภาพ พูดจาไพเราะ"
+            },
+            {
+                id: "q5_overall",
+                number: "5",
+                aspect: "ความพึงพอใจโดยรวม",
+                question: "ความพึงพอใจโดยรวมต่อการบริการอาหาร"
+            }
+        ];
+
+        const EMOJI_SCALE = [
+            { value: 5, emoji: "😍", label: "มากที่สุด" },
+            { value: 4, emoji: "🙂", label: "มาก" },
+            { value: 3, emoji: "😐", label: "ปานกลาง" },
+            { value: 2, emoji: "🙁", label: "น้อย" },
+            { value: 1, emoji: "😞", label: "น้อยที่สุด" }
+        ];
+
+        let allSurveyRecords = [];
+        let dimensionsChartInstance = null;
+        let db = null;
+        let auth = null;
+        let isFirebaseReady = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'nakhon-nayok-nutrition-survey';
+
+        // -------------------- 2. RENDER PART 2 EMOJI QUESTIONS --------------------
+        function renderRatingQuestions() {
+            const container = document.getElementById('ratingQuestionsContainer');
+            container.innerHTML = RATING_QUESTIONS.map((item, idx) => `
+                <div class="${idx > 0 ? 'pt-6' : ''}">
+                    <div class="mb-3.5">
+                        <span class="inline-block text-xs font-heading font-semibold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-md mb-1">
+                            ${item.number}. ${item.aspect}
+                        </span>
+                        <h3 class="font-heading font-semibold text-slate-800 text-base sm:text-lg leading-snug">
+                            ${item.question} <span class="text-rose-500">*</span>
+                        </h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-5 gap-1.5 sm:gap-3">
+                        ${EMOJI_SCALE.map(scale => `
+                            <label class="cursor-pointer select-none">
+                                <input type="radio" name="${item.id}" value="${scale.value}" class="sr-only emoji-radio" required>
+                                <div class="emoji-btn border border-slate-200 bg-slate-50/70 hover:bg-white rounded-xl sm:rounded-2xl py-2.5 sm:py-3.5 px-1 sm:px-2 flex flex-col items-center justify-center text-center h-full">
+                                    <span class="text-2xl sm:text-3xl mb-1 leading-none">${scale.emoji}</span>
+                                    <span class="font-heading font-bold text-sm sm:text-base text-slate-800">${scale.value}</span>
+                                    <span class="text-[11px] sm:text-xs font-medium text-slate-600 mt-0.5 leading-tight">${scale.label}</span>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // -------------------- 3. FIREBASE INITIALIZATION & REALTIME SYNC --------------------
+        async function initDatabase() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    console.warn("Firebase config not found, using in-memory session storage.");
+                    seedInitialDemoData();
+                    return;
+                }
+
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Authenticate BEFORE any Firestore queries (Rule 3)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                if (!auth.currentUser) return;
+                isFirebaseReady = true;
+
+                // Public collection path (Rule 1)
+                const surveysColRef = collection(db, 'artifacts', appId, 'public', 'data', 'nutrition_surveys');
+
+                // Check if collection is empty to provide realistic initial sample data for demonstration
+                const initialSnap = await getDocs(surveysColRef);
+                if (initialSnap.empty) {
+                    const sampleEntries = [
+                        {
+                            timestamp: new Date(Date.now() - 86400000 * 2).toISOString(),
+                            gender: "เพศหญิง",
+                            ward: "2 ตึกอายุรกรรมหญิง",
+                            mealCategory: "อาหารสามัญ",
+                            mealType: "อาหารธรรมดา",
+                            q1_quality: 5, q2_nutrition: 4, q3_accuracy: 5, q4_service: 5, q5_overall: 5,
+                            suggestion: "อยากให้เพิ่มผลไม้ตามฤดูกาลในมื้อกลางวัน",
+                            compliment: "เจ้าหน้าที่ส่งอาหารยิ้มแย้มแจ่มใส พูดจาไพเราะมากค่ะ"
+                        },
+                        {
+                            timestamp: new Date(Date.now() - 86400000 * 1.5).toISOString(),
+                            gender: "เพศชาย",
+                            ward: "11 ตึกพิเศษน้ำใจ 4",
+                            mealCategory: "อาหารพิเศษ",
+                            mealType: "อาหารเฉพาะโรค โรคเบาหวาน",
+                            q1_quality: 5, q2_nutrition: 5, q3_accuracy: 5, q4_service: 5, q5_overall: 5,
+                            suggestion: "",
+                            compliment: "จัดอาหารเฉพาะโรคเบาหวานได้น่าทานและตรงตามเวลาทุกมื้อ ขอบคุณครับ"
+                        },
+                        {
+                            timestamp: new Date(Date.now() - 3600000 * 5).toISOString(),
+                            gender: "เพศหญิง",
+                            ward: "7 ตึกสูตินรีเวช",
+                            mealCategory: "อาหารสามัญ",
+                            mealType: "อาหารอ่อน",
+                            q1_quality: 4, q2_nutrition: 4, q3_accuracy: 5, q4_service: 5, q5_overall: 4,
+                            suggestion: "ข้าวต้มร้อนกำลังดี แต่ขอเพิ่มซุปใสอีกนิดจะดีมากค่ะ",
+                            compliment: "พนักงานบริการสุภาพ ช่วยยกถาดวางให้ผู้ป่วยอย่างระมัดระวัง"
+                        }
+                    ];
+                    for (const entry of sampleEntries) {
+                        await addDoc(surveysColRef, entry);
+                    }
+                }
+
+                // Real-time listener without complex queries (Rule 2)
+                onSnapshot(surveysColRef, (snapshot) => {
+                    const docs = [];
+                    snapshot.forEach((docSnap) => {
+                        docs.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    // Sort newest first in memory
+                    docs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                    allSurveyRecords = docs;
+                    updateStaffDashboard();
+                }, (error) => {
+                    console.error("Firestore onSnapshot error:", error);
+                });
+
+            } catch (err) {
+                console.error("Database initialization error:", err);
+                seedInitialDemoData();
+            }
+        }
+
+        function seedInitialDemoData() {
+            allSurveyRecords = [
+                {
+                    id: "demo1",
+                    timestamp: new Date(Date.now() - 7200000).toISOString(),
+                    gender: "เพศหญิง",
+                    ward: "2 ตึกอายุรกรรมหญิง",
+                    mealCategory: "อาหารสามัญ",
+                    mealType: "อาหารธรรมดา",
+                    q1_quality: 5, q2_nutrition: 4, q3_accuracy: 5, q4_service: 5, q5_overall: 5,
+                    suggestion: "อยากให้เพิ่มผลไม้ตามฤดูกาลในมื้อกลางวัน",
+                    compliment: "เจ้าหน้าที่ส่งอาหารยิ้มแย้มแจ่มใส พูดจาไพเราะมากค่ะ"
+                },
+                {
+                    id: "demo2",
+                    timestamp: new Date(Date.now() - 3600000).toISOString(),
+                    gender: "เพศชาย",
+                    ward: "11 ตึกพิเศษน้ำใจ 4",
+                    mealCategory: "อาหารพิเศษ",
+                    mealType: "อาหารเฉพาะโรค โรคเบาหวาน",
+                    q1_quality: 5, q2_nutrition: 5, q3_accuracy: 5, q4_service: 5, q5_overall: 5,
+                    suggestion: "",
+                    compliment: "จัดอาหารเฉพาะโรคเบาหวานได้น่าทานและตรงตามเวลาทุกมื้อ ขอบคุณครับ"
+                }
+            ];
+            updateStaffDashboard();
+        }
+
+        // -------------------- 4. SURVEY FORM SUBMISSION --------------------
+        const satisfactionForm = document.getElementById('satisfactionForm');
+        const formErrorAlert = document.getElementById('formErrorAlert');
+        const formErrorText = document.getElementById('formErrorText');
+
+        function showFormError(message) {
+            formErrorText.textContent = message;
+            formErrorAlert.classList.remove('hidden');
+            formErrorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideFormError() {
+            formErrorAlert.classList.add('hidden');
+        }
+
+        satisfactionForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideFormError();
+
+            const formData = new FormData(satisfactionForm);
+            const gender = formData.get('gender');
+            const ward = formData.get('ward') || 'ไม่ระบุหอผู้ป่วย';
+            const mealCategory = formData.get('mealCategory');
+            const mealType = formData.get('mealType');
+
+            const q1 = Number(formData.get('q1_quality'));
+            const q2 = Number(formData.get('q2_nutrition'));
+            const q3 = Number(formData.get('q3_accuracy'));
+            const q4 = Number(formData.get('q4_service'));
+            const q5 = Number(formData.get('q5_overall'));
+
+            // Validation checks
+            if (!gender) return showFormError("กรุณาระบุ 'เพศ' ในส่วนที่ 1");
+            if (!mealCategory) return showFormError("กรุณาเลือก 'ประเภทอาหาร' ในส่วนที่ 1");
+            if (!mealType) return showFormError("กรุณาเลือก 'อาหารที่ได้รับ' ในส่วนที่ 1");
+            if (!q1 || !q2 || !q3 || !q4 || !q5) {
+                return showFormError("กรุณาประเมินความพึงพอใจให้ครบทั้ง 5 หัวข้อ ในส่วนที่ 2");
+            }
+
+            const submitBtn = document.getElementById('submitSurveyBtn');
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>กำลังบันทึกข้อมูล...</span>`;
+
+            const newRecord = {
+                timestamp: new Date().toISOString(),
+                gender,
+                ward,
+                mealCategory,
+                mealType,
+                q1_quality: q1,
+                q2_nutrition: q2,
+                q3_accuracy: q3,
+                q4_service: q4,
+                q5_overall: q5,
+                suggestion: (formData.get('suggestion') || '').trim(),
+                compliment: (formData.get('compliment') || '').trim()
+            };
+
+            try {
+                if (isFirebaseReady && db && auth?.currentUser) {
+                    const surveysColRef = collection(db, 'artifacts', appId, 'public', 'data', 'nutrition_surveys');
+                    await addDoc(surveysColRef, newRecord);
+                } else {
+                    allSurveyRecords.unshift({ id: 'local_' + Date.now(), ...newRecord });
+                    updateStaffDashboard();
+                }
+
+                // Reset form & show Thank You Modal
+                satisfactionForm.reset();
+                const thankYouModal = document.getElementById('thankYouModal');
+                thankYouModal.classList.remove('hidden');
+                thankYouModal.classList.add('flex');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error("Error submitting survey:", error);
+                showFormError("เกิดข้อผิดพลาดในการเชื่อมต่อระบบ กรุณากดส่งอีกครั้ง");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }
+        });
+
+        document.getElementById('resetFormBtn').addEventListener('click', () => {
+            satisfactionForm.reset();
+            hideFormError();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('closeThankYouBtn').addEventListener('click', () => {
+            const thankYouModal = document.getElementById('thankYouModal');
+            thankYouModal.classList.add('hidden');
+            thankYouModal.classList.remove('flex');
+        });
+
+        // -------------------- 5. STAFF PORTAL AUTHENTICATION --------------------
+        const staffLoginModal = document.getElementById('staffLoginModal');
+        const staffPasswordInput = document.getElementById('staffPasswordInput');
+        const loginErrorMsg = document.getElementById('loginErrorMsg');
+
+        document.getElementById('openStaffLoginBtn').addEventListener('click', () => {
+            staffPasswordInput.value = '';
+            loginErrorMsg.classList.add('hidden');
+            staffLoginModal.classList.remove('hidden');
+            staffLoginModal.classList.add('flex');
+            setTimeout(() => staffPasswordInput.focus(), 100);
+        });
+
+        document.getElementById('closeStaffLoginBtn').addEventListener('click', () => {
+            staffLoginModal.classList.add('hidden');
+            staffLoginModal.classList.remove('flex');
+        });
+
+        document.getElementById('togglePwdVisibility').addEventListener('click', () => {
+            const isPwd = staffPasswordInput.type === 'password';
+            staffPasswordInput.type = isPwd ? 'text' : 'password';
+        });
+
+        document.getElementById('staffLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = staffPasswordInput.value.trim();
+            if (entered === STAFF_PASSCODE) {
+                staffLoginModal.classList.add('hidden');
+                staffLoginModal.classList.remove('flex');
+                document.getElementById('surveyView').classList.add('hidden');
+                document.getElementById('staffDashboardView').classList.remove('hidden');
+                updateStaffDashboard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                loginErrorMsg.classList.remove('hidden');
+                staffPasswordInput.classList.add('border-rose-400');
+                staffPasswordInput.focus();
+            }
+        });
+
+        document.getElementById('exitStaffBtn').addEventListener('click', () => {
+            document.getElementById('staffDashboardView').classList.add('hidden');
+            document.getElementById('surveyView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // -------------------- 6. STAFF DASHBOARD ANALYTICS & RENDERING --------------------
+        const filterMealCategory = document.getElementById('filterMealCategory');
+        const filterMealType = document.getElementById('filterMealType');
+
+        filterMealCategory.addEventListener('change', updateStaffDashboard);
+        filterMealType.addEventListener('change', updateStaffDashboard);
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            filterMealCategory.value = 'ALL';
+            filterMealType.value = 'ALL';
+            updateStaffDashboard();
+        });
+
+        function getFilteredRecords() {
+            const catVal = filterMealCategory.value;
+            const typeVal = filterMealType.value;
+
+            return allSurveyRecords.filter(rec => {
+                const matchCat = (catVal === 'ALL') || (rec.mealCategory === catVal);
+                const matchType = (typeVal === 'ALL') || (rec.mealType === typeVal);
+                return matchCat && matchType;
+            });
+        }
+
+        function formatThaiDateTime(isoString) {
+            try {
+                const d = new Date(isoString);
+                return d.toLocaleDateString('th-TH', {
+                    year: '2-digit', month: 'short', day: 'numeric'
+                }) + ' ' + d.toLocaleTimeString('th-TH', {
+                    hour: '2-digit', minute: '2-digit'
+                }) + ' น.';
+            } catch {
+                return '-';
+            }
+        }
+
+        function getSatisfactionLevelText(score) {
+            if (score >= 4.50) return "มากที่สุด (ดีเยี่ยม)";
+            if (score >= 3.50) return "มาก (ดี)";
+            if (score >= 2.50) return "ปานกลาง";
+            if (score >= 1.50) return "น้อย";
+            return "น้อยที่สุด";
+        }
+
+        function updateStaffDashboard() {
+            const records = getFilteredRecords();
+            const total = records.length;
+
+            // 1. Gender Counts
+            const maleCount = records.filter(r => r.gender === 'เพศชาย').length;
+            const femaleCount = records.filter(r => r.gender === 'เพศหญิง').length;
+            const malePct = total ? ((maleCount / total) * 100).toFixed(1) : '0.0';
+            const femalePct = total ? ((femaleCount / total) * 100).toFixed(1) : '0.0';
+
+            document.getElementById('kpiTotalCount').textContent = total.toLocaleString();
+            document.getElementById('kpiMaleStats').textContent = `${maleCount} (${malePct}%)`;
+            document.getElementById('kpiFemaleStats').textContent = `${femaleCount} (${femalePct}%)`;
+
+            // 2. Dimension Averages
+            const dimKeys = ['q1_quality', 'q2_nutrition', 'q3_accuracy', 'q4_service', 'q5_overall'];
+            const dimLabels = [
+                '1. ด้านคุณภาพ',
+                '2. ด้านคุณค่าทางโภชนาการ',
+                '3. ด้านความถูกต้อง',
+                '4. ด้านการให้บริการ',
+                '5. ความพึงพอใจโดยรวม'
+            ];
+
+            const dimAverages = dimKeys.map(key => {
+                if (!total) return 0;
+                const sum = records.reduce((acc, r) => acc + (Number(r[key]) || 0), 0);
+                return sum / total;
+            });
+
+            const overallAvg = total ? (dimAverages.reduce((a, b) => a + b, 0) / 5) : 0;
+            const overallPct = (overallAvg / 5) * 100;
+
+            document.getElementById('kpiAvgScore').textContent = overallAvg.toFixed(2);
+            document.getElementById('kpiScoreLevelBadge').textContent = total ? getSatisfactionLevelText(overallAvg) : 'ไม่มีข้อมูล';
+
+            document.getElementById('kpiPercentage').textContent = `${overallPct.toFixed(1)}%`;
+            const progressBar = document.getElementById('kpiProgressBar');
+            const targetStatus = document.getElementById('kpiTargetStatus');
+            const targetIconBox = document.getElementById('kpiTargetIconBox');
+
+            progressBar.style.width = `${Math.min(overallPct, 100)}%`;
+
+            if (total === 0) {
+                progressBar.className = "bg-slate-300 h-2.5 rounded-full";
+                targetStatus.textContent = "ยังไม่มีข้อมูล";
+                targetStatus.className = "font-heading font-semibold text-slate-500";
+            } else if (overallPct >= 80) {
+                progressBar.className = "bg-emerald-500 h-2.5 rounded-full transition-all duration-500";
+                targetStatus.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>ผ่านเกณฑ์เป้าหมาย (≥80%)`;
+                targetStatus.className = "font-heading font-semibold text-emerald-700";
+                targetIconBox.className = "w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg";
+            } else {
+                progressBar.className = "bg-amber-500 h-2.5 rounded-full transition-all duration-500";
+                targetStatus.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i>ต่ำกว่าเกณฑ์เป้าหมาย (<80%)`;
+                targetStatus.className = "font-heading font-semibold text-amber-700";
+                targetIconBox.className = "w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg";
+            }
+
+            // 3. Qualitative Counts & Lists
+            const suggestions = records.filter(r => r.suggestion && r.suggestion.trim() !== '');
+            const compliments = records.filter(r => r.compliment && r.compliment.trim() !== '');
+
+            document.getElementById('kpiFeedbackTotal').textContent = (suggestions.length + compliments.length).toLocaleString();
+            document.getElementById('kpiSuggestionCount').textContent = suggestions.length;
+            document.getElementById('kpiComplimentCount').textContent = compliments.length;
+            document.getElementById('badgeSuggestionCount').textContent = `${suggestions.length} รายการ`;
+            document.getElementById('badgeComplimentCount').textContent = `${compliments.length} รายการ`;
+
+            renderQualitativeLists(suggestions, compliments);
+
+            // 4. Systematic Analytical Summary
+            renderAnalyticalSummary(records, total, overallAvg, overallPct, dimLabels, dimAverages, suggestions.length, compliments.length);
+
+            // 5. Render 5 Dimensions Chart & List
+            renderDimensionsChart(dimLabels, dimAverages);
+            renderDimensionsScoreList(dimLabels, dimAverages);
+
+            // 6. Meal Category & Meal Type Breakdowns
+            renderFoodBreakdowns(records, total);
+
+            // 7. Individual Records Table
+            renderRecordsTable(records);
+        }
+
+        function renderAnalyticalSummary(records, total, overallAvg, overallPct, dimLabels, dimAverages, sugCount, compCount) {
+            const box = document.getElementById('analyticalSummaryBox');
+            if (total === 0) {
+                box.innerHTML = `<p class="text-slate-500 italic">ไม่พบข้อมูลการประเมินตามเงื่อนไขตัวกรองที่เลือก กรุณาเปลี่ยนตัวกรองหรือรอรับข้อมูลการประเมินเพิ่มเติม</p>`;
+                return;
+            }
+
+            // Find highest and lowest dimensions
+            let maxIdx = 0;
+            let minIdx = 0;
+            dimAverages.forEach((val, idx) => {
+                if (val > dimAverages[maxIdx]) maxIdx = idx;
+                if (val < dimAverages[minIdx]) minIdx = idx;
+            });
+
+            const maxScore = dimAverages[maxIdx].toFixed(2);
+            const maxPct = ((dimAverages[maxIdx] / 5) * 100).toFixed(1);
+            const minScore = dimAverages[minIdx].toFixed(2);
+            const minPct = ((dimAverages[minIdx] / 5) * 100).toFixed(1);
+
+            const passText = overallPct >= 80
+                ? `<span class="text-emerald-700 font-semibold">สูงกว่าเกณฑ์เป้าหมายที่กำหนดไว้ (ร้อยละ 80.0)</span> แสดงถึงประสิทธิภาพในการบริหารจัดการด้านโภชนบริการที่รักษามาตรฐานได้อย่างน่าพึงพอใจ`
+                : `<span class="text-amber-700 font-semibold">ต่ำกว่าเกณฑ์เป้าหมายที่กำหนดไว้ (ร้อยละ 80.0)</span> หน่วยงานควรเร่งทบทวนกระบวนการผลิตและส่งมอบอาหารเพื่อยกระดับความพึงพอใจ`;
+
+            box.innerHTML = `
+                <p>
+                    <strong>1. ภาพรวมความพึงพอใจ:</strong> จากผู้รับบริการกลุ่มตัวอย่างจำนวน <strong>${total} ราย</strong> พบว่ามีคะแนนความพึงพอใจเฉลี่ยรวมอยู่ที่ <strong>${overallAvg.toFixed(2)} คะแนน (เต็ม 5.00)</strong> คิดเป็น <strong>ร้อยละ ${overallPct.toFixed(1)}</strong> ซึ่ง${passText}
+                </p>
+                <p>
+                    <strong>2. จุดแข็งที่โดดเด่น:</strong> ด้านที่ได้รับคะแนนความพึงพอใจสูงสุดคือ <strong>${dimLabels[maxIdx]}</strong> (เฉลี่ย <strong>${maxScore}</strong> คะแนน / ร้อยละ ${maxPct}) สะท้อนถึงความเอาใจใส่และมาตรฐานการปฏิบัติงานของบุคลากรกลุ่มงานโภชนศาสตร์
+                </p>
+                <p>
+                    <strong>3. โอกาสพัฒนา (CQI):</strong> ด้านที่มีคะแนนรองลงมาหรือควรให้ความสำคัญในการพัฒนาต่อเนื่องคือ <strong>${dimLabels[minIdx]}</strong> (เฉลี่ย <strong>${minScore}</strong> คะแนน / ร้อยละ ${minPct}) ทั้งนี้มีข้อเสนอแนะเชิงปรับปรุงจำนวน <strong>${sugCount} รายการ</strong> และคำชื่นชมให้กำลังใจเจ้าหน้าที่จำนวน <strong>${compCount} รายการ</strong> สำหรับนำไปวิเคราะห์วางแผนพัฒนาคุณภาพในรอบถัดไป
+                </p>
+            `;
+        }
+
+        function renderDimensionsChart(labels, averages) {
+            const ctx = document.getElementById('dimensionsChart').getContext('2d');
+            if (dimensionsChartInstance) {
+                dimensionsChartInstance.destroy();
+            }
+
+            dimensionsChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'คะแนนเฉลี่ย (เต็ม 5.00)',
+                        data: averages.map(v => Number(v.toFixed(2))),
+                        backgroundColor: [
+                            'rgba(5, 150, 105, 0.85)',
+                            'rgba(13, 148, 136, 0.85)',
+                            'rgba(2, 132, 199, 0.85)',
+                            'rgba(217, 119, 6, 0.85)',
+                            'rgba(16, 185, 129, 0.95)'
+                        ],
+                        borderRadius: 8,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            min: 0,
+                            max: 5,
+                            ticks: { stepSize: 1, font: { family: 'Prompt' } },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        y: {
+                            ticks: { font: { family: 'Sarabun', size: 13, weight: '600' }, color: '#334155' },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => {
+                                    const val = context.parsed.x;
+                                    const pct = ((val / 5) * 100).toFixed(1);
+                                    return ` เฉลี่ย ${val.toFixed(2)} คะแนน (${pct}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderDimensionsScoreList(labels, averages) {
+            const container = document.getElementById('dimensionsScoreList');
+            container.innerHTML = labels.map((label, idx) => {
+                const avg = averages[idx];
+                const pct = (avg / 5) * 100;
+                const pass = pct >= 80;
+                return `
+                    <div class="flex items-center justify-between text-xs sm:text-sm py-1.5 px-2.5 rounded-lg bg-slate-50/80">
+                        <span class="font-medium text-slate-700">${label}</span>
+                        <div class="flex items-center gap-3">
+                            <span class="font-heading font-bold text-slate-800">${avg.toFixed(2)} / 5.00</span>
+                            <span class="font-heading font-semibold px-2 py-0.5 rounded text-xs ${pass ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                ${pct.toFixed(1)}%
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderFoodBreakdowns(records, total) {
+            // Meal Category
+            const categories = ['อาหารสามัญ', 'อาหารพิเศษ'];
+            document.getElementById('mealCategoryBreakdown').innerHTML = categories.map(cat => {
+                const count = records.filter(r => r.mealCategory === cat).length;
+                const pct = total ? ((count / total) * 100).toFixed(1) : '0.0';
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm mb-1">
+                            <span class="font-medium text-slate-700">${cat}</span>
+                            <span class="font-heading font-semibold text-slate-800">${count} ราย (${pct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200/70 rounded-full h-2">
+                            <div class="bg-brand-600 h-2 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Meal Types
+            const types = [
+                'อาหารธรรมดา',
+                'อาหารอ่อน',
+                'อาหารเฉพาะโรค โรคเบาหวาน',
+                'อาหารเฉพาะโรค โรคไต',
+                'อาหารเฉพาะโรค ลดเค็ม'
+            ];
+            document.getElementById('mealTypeBreakdown').innerHTML = types.map(t => {
+                const count = records.filter(r => r.mealType === t).length;
+                const pct = total ? ((count / total) * 100).toFixed(1) : '0.0';
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm mb-1">
+                            <span class="font-medium text-slate-700">${t}</span>
+                            <span class="font-heading font-semibold text-slate-800">${count} ราย (${pct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200/70 rounded-full h-2">
+                            <div class="bg-emerald-500 h-2 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderQualitativeLists(suggestions, compliments) {
+            const sugContainer = document.getElementById('suggestionsList');
+            const compContainer = document.getElementById('complimentsList');
+
+            if (suggestions.length === 0) {
+                sugContainer.innerHTML = `<p class="text-sm text-slate-400 text-center py-6 bg-slate-50 rounded-xl">ยังไม่มีข้อเสนอแนะเพิ่มเติมในกลุ่มข้อมูลนี้</p>`;
+            } else {
+                sugContainer.innerHTML = suggestions.map(item => `
+                    <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-100 text-sm">
+                        <p class="text-slate-800 font-medium leading-relaxed">“${escapeHtml(item.suggestion)}”</p>
+                        <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                            <span class="bg-white px-2 py-0.5 rounded border border-slate-200">${item.ward}</span>
+                            <span>• ${item.mealCategory} (${item.mealType})</span>
+                            <span>• ${formatThaiDateTime(item.timestamp)}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (compliments.length === 0) {
+                compContainer.innerHTML = `<p class="text-sm text-slate-400 text-center py-6 bg-slate-50 rounded-xl">ยังไม่มีข้อความชื่นชมในกลุ่มข้อมูลนี้</p>`;
+            } else {
+                compContainer.innerHTML = compliments.map(item => `
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/70 text-sm">
+                        <p class="text-slate-800 font-medium leading-relaxed">“${escapeHtml(item.compliment)}”</p>
+                        <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                            <span class="bg-white px-2 py-0.5 rounded border border-amber-200 text-amber-800">${item.ward}</span>
+                            <span>• ${item.mealCategory} (${item.mealType})</span>
+                            <span>• ${formatThaiDateTime(item.timestamp)}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderRecordsTable(records) {
+            const tbody = document.getElementById('recordsTableBody');
+            document.getElementById('tableRecordCounter').textContent = `แสดงทั้งหมด ${records.length} รายการ`;
+
+            if (records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="11" class="py-8 text-center text-slate-400 text-sm">
+                            ไม่พบรายการข้อมูลการประเมินที่ตรงกับเงื่อนไข
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = records.map(r => {
+                const avg = (Number(r.q1_quality) + Number(r.q2_nutrition) + Number(r.q3_accuracy) + Number(r.q4_service) + Number(r.q5_overall)) / 5;
+                const pct = ((avg / 5) * 100).toFixed(0);
+                const notes = [];
+                if (r.suggestion) notes.push(`<div class="text-rose-700 text-xs"><strong>ปรับปรุง:</strong> ${escapeHtml(r.suggestion)}</div>`);
+                if (r.compliment) notes.push(`<div class="text-amber-700 text-xs"><strong>ชื่นชม:</strong> ${escapeHtml(r.compliment)}</div>`);
+
+                return `
+                    <tr class="hover:bg-slate-50/90 transition-colors">
+                        <td class="py-3 px-4 text-xs text-slate-500 whitespace-nowrap">${formatThaiDateTime(r.timestamp)}</td>
+                        <td class="py-3 px-3 whitespace-nowrap">
+                            <span class="text-xs font-medium px-2 py-0.5 rounded-full ${r.gender === 'เพศชาย' ? 'bg-sky-50 text-sky-700' : 'bg-pink-50 text-pink-700'}">
+                                ${r.gender}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 text-xs text-slate-700 whitespace-nowrap">${escapeHtml(r.ward)}</td>
+                        <td class="py-3 px-3 text-xs whitespace-nowrap">
+                            <div class="font-semibold text-slate-800">${escapeHtml(r.mealCategory)}</div>
+                            <div class="text-slate-500">${escapeHtml(r.mealType)}</div>
+                        </td>
+                        <td class="py-3 px-2 text-center font-heading font-semibold">${r.q1_quality}</td>
+                        <td class="py-3 px-2 text-center font-heading font-semibold">${r.q2_nutrition}</td>
+                        <td class="py-3 px-2 text-center font-heading font-semibold">${r.q3_accuracy}</td>
+                        <td class="py-3 px-2 text-center font-heading font-semibold">${r.q4_service}</td>
+                        <td class="py-3 px-2 text-center font-heading font-semibold">${r.q5_overall}</td>
+                        <td class="py-3 px-3 text-center whitespace-nowrap">
+                            <span class="font-heading font-bold text-xs px-2 py-1 rounded-md ${pct >= 80 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                ${avg.toFixed(1)} (${pct}%)
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 space-y-1">${notes.length ? notes.join('') : '<span class="text-slate-300 text-xs">-</span>'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // -------------------- 7. EXPORT TO CSV (EXCEL COMPATIBLE WITH UTF-8 BOM) --------------------
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+            const records = getFilteredRecords();
+            if (!records.length) return;
+
+            const headers = [
+                "วัน-เวลาที่ประเมิน",
+                "เพศ",
+                "หอผู้ป่วย",
+                "ประเภทอาหาร",
+                "อาหารที่ได้รับ",
+                "1.ด้านคุณภาพ",
+                "2.ด้านคุณค่าทางโภชนาการ",
+                "3.ด้านความถูกต้อง",
+                "4.ด้านการให้บริการ",
+                "5.ความพึงพอใจโดยรวม",
+                "คะแนนเฉลี่ย",
+                "ร้อยละความพึงพอใจ",
+                "ข้อเสนอแนะปรับปรุง",
+                "คำชื่นชมเจ้าหน้าที่"
+            ];
+
+            const rows = records.map(r => {
+                const avg = (Number(r.q1_quality) + Number(r.q2_nutrition) + Number(r.q3_accuracy) + Number(r.q4_service) + Number(r.q5_overall)) / 5;
+                const pct = ((avg / 5) * 100).toFixed(1);
+                return [
+                    `"${formatThaiDateTime(r.timestamp)}"`,
+                    `"${r.gender}"`,
+                    `"${(r.ward || '').replace(/"/g, '""')}"`,
+                    `"${r.mealCategory}"`,
+                    `"${r.mealType}"`,
+                    r.q1_quality,
+                    r.q2_nutrition,
+                    r.q3_accuracy,
+                    r.q4_service,
+                    r.q5_overall,
+                    avg.toFixed(2),
+                    `${pct}%`,
+                    `"${(r.suggestion || '').replace(/"/g, '""')}"`,
+                    `"${(r.compliment || '').replace(/"/g, '""')}"`
+                ].join(",");
+            });
+
+            const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", `รายงานความพึงพอใจ_โภชนศาสตร์_รพ.นครนายก_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // -------------------- 8. INITIALIZE ON LOAD --------------------
+        renderRatingQuestions();
+        initDatabase();
+    </script>
+</body>
+</html>
